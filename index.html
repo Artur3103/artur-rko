@@ -163,7 +163,8 @@ h3{font-size:28px;line-height:1.2;margin:10px 0}
 [data-theme="dark"] .brand-tile { background: linear-gradient(135deg, #fef08a, #eab308); color: #111827; }
 .offer-brand strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.3px}
 .offer-brand > div > span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
-  .offer-badge{
+
+.offer-badge{
   display:inline-flex;align-items:center;
   padding:7px 13px 7px 12px;
   border-radius:20px;font-size:11px;font-weight:700;
@@ -646,7 +647,7 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-/* ===== ФИКС ЧИТАЕМОСТИ ===== */
+/* ===== ФИКС ЧИТАЕМОСТИ И НОВЫЕ СТИЛИ ===== */
 [data-theme="dark"] .offer-badge:not(.featured-badge) { background: var(--mint2); color: var(--g); border: 1px solid #facc1540; }
 [data-theme="dark"] .offer-badge:not(.featured-badge):before { background: var(--g); box-shadow: 0 0 0 3px #00000040; }
 .offer-badge.featured-badge { color: #fff; }
@@ -658,26 +659,55 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
 [data-theme="dark"] .feedback-btn svg { color: var(--g); }
 .offer-badge { white-space: normal; line-height: 1.35; max-width: 100%; }
 .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-
-/* Фикс невидимой кнопки Ozon в тёмной теме */
 [data-theme="dark"] .ozon-link-btn { background: var(--mint2); color: var(--g); border-color: var(--g); }
 [data-theme="dark"] .ozon-link-btn:hover { background: var(--line); }
 
-/* ===== НОВОЕ: плашка «Оформление через менеджера» ===== */
+.offer-card.is-featured .offer-metrics dd { white-space: normal; line-height: 1.25; word-break: break-word; }
+.offer-metrics > div { min-width: 140px; }
+
+/* Плашка «Оформление через менеджера» */
 .manager-note { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; padding: 12px 14px; background: var(--mint); border: 1px solid var(--mint2); border-radius: 12px; font-size: 13px; line-height: 1.55; color: var(--gd); max-width: 520px; }
 [data-theme="dark"] .manager-note { color: var(--g); background: var(--mint); border-color: rgba(250, 204, 21, 0.35); }
 .manager-note svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--g); margin-top: 1px; }
 .manager-note strong { font-weight: 800; }
-  /* Фикс длинного текста в плашках Альфа-Банка */
-.offer-card.is-featured .offer-metrics dd {
-  white-space: normal;
-  line-height: 1.25;
-  word-break: break-word;
-}
-.offer-metrics > div {
-  min-width: 140px; 
-}
+
+/* Стили Альфа-Карты */
+.alfa-card-theme { background: #ffffff !important; border: 1.5px solid #EF3124 !important; }
+[data-theme="dark"] .alfa-card-theme { background: #1f2937 !important; }
+.alfa-btn { background: #EF3124 !important; color: #fff !important; font-size: 15px !important; padding: 16px 24px !important; border-radius: 12px !important; border: none; }
+.alfa-btn:hover { background: #d42619 !important; transform: translateY(-2px); }
+.alfa-features { list-style: none; padding: 0; margin: 20px 0; display: flex; flex-direction: column; gap: 14px; }
+.alfa-features li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.5; color: #4b5563; }
+[data-theme="dark"] .alfa-features li { color: #d1d5db; }
+.alfa-features li:before { content: "✓"; position: absolute; left: 0; top: 0; color: #EF3124; font-weight: 900; font-size: 16px; }
+.alfa-features strong { color: #111827; font-weight: 700; }
+[data-theme="dark"] .alfa-features strong { color: #f9fafb; }
+
+/* Карточка "Другие карты" */
+.custom-manager-card { background: linear-gradient(135deg, #1f2937 0%, #111827 100%) !important; color: #fff !important; border: 1px solid #374151 !important; }
+[data-theme="light"] .custom-manager-card { background: linear-gradient(135deg, #087a50 0%, #075c3d 100%) !important; border: none !important; }
+.custom-manager-card h3, .custom-manager-card p { color: #fff !important; }
+.custom-manager-card .offer-brand span { color: #9ca3af !important; }
+.custom-manager-card .btn { background: #facc15 !important; color: #111827 !important; font-weight: 800 !important; border: none !important; }
+.custom-manager-card .btn:hover { background: #eab308 !important; }
+.custom-manager-card .details-button { color: #fff !important; }
+.custom-manager-card .offer-badge { background: rgba(250, 204, 21, 0.2) !important; color: #facc15 !important; border: 1px solid #facc15 !important; }
+.custom-manager-card .offer-badge:before { background: #facc15 !important; }
+
+/* Модалка VPN */
+.vpn-modal-dialog { padding: 0; border: none; border-radius: 24px; width: min(440px, calc(100% - 30px)); color: var(--ink); background: var(--paper); box-shadow: 0 30px 80px #00000040; }
+.vpn-modal-dialog::backdrop { background: #11182790; backdrop-filter: blur(7px); }
+.vpn-modal-content { padding: 32px 24px; text-align: center; }
+.vpn-modal-icon { font-size: 46px; margin-bottom: 12px; }
+.vpn-modal-content h3 { font-size: 22px; margin: 0 0 12px; color: #EF3124; line-height: 1.2; }
+.vpn-modal-content p { font-size: 14px; line-height: 1.6; margin-bottom: 24px; color: var(--muted); }
+.vpn-modal-actions { display: flex; flex-direction: column; gap: 12px; }
+.vpn-modal-btn-main { background: #EF3124; color: #fff; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; text-align: center; display: block; text-decoration: none; transition: background 0.2s; }
+.vpn-modal-btn-main:hover { background: #d42619; }
+.vpn-modal-btn-cancel { background: var(--mint); color: var(--gd); padding: 14px; border-radius: 12px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; transition: background 0.2s; }
+.vpn-modal-btn-cancel:hover { background: var(--mint2); }
 </style>
+</head>
 
 <body>
 
@@ -877,8 +907,21 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
 
 <dialog class="offer-dialog" id="offer-dialog" aria-labelledby="dialog-title"></dialog>
 
+<dialog class="vpn-modal-dialog" id="vpn-modal">
+  <div class="vpn-modal-content">
+    <div class="vpn-modal-icon">⚠️</div>
+    <h3>Важное условие для получения бонуса!</h3>
+    <p>Перед переходом на сайт банка обязательно <b>ВЫКЛЮЧИТЕ VPN!</b><br><br>Если VPN включен, система банка не сможет зафиксировать вашу заявку, и приветственный бонус 1 000 ₽ не начислится.</p>
+    <div class="vpn-modal-actions">
+      <a href="https://alfa.me/E28ILk" target="_blank" rel="noopener noreferrer" class="vpn-modal-btn-main" id="vpn-modal-confirm">Я выключил VPN — Перейти к оформлению</a>
+      <button class="vpn-modal-btn-cancel" id="vpn-modal-cancel">Отмена / Назад</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 const TG_URL = "https://t.me/artur_rko";
+const ALFA_DEBIT_URL = "https://alfa.me/E28ILk";
 
 const TG_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
 
@@ -1036,33 +1079,49 @@ const OFFERS = {
   ],
   debit: [
     { 
-      id: "psb-debit-5ka", 
-      type: "debit", 
-      brand: "ПСБ", 
-      description: "Акция с гарантированным подарком", 
-      monogram: "П", 
-      badge: "🎁 ДЛЯ НОВЫХ КЛИЕНТОВ · 3 000 ₽ В ПЯТЁРОЧКУ", 
-      title: "Дебетовая карта «Твой Кэшбэк» + Сертификат 3 000 ₽", 
-      subtitle: "Оформите карту с бесплатным обслуживанием, совершите первую покупку от 1 000 ₽ — и получите гарантированный сертификат в «Пятёрочку».", 
-      highlight: "3 000 ₽", 
-      highlightLabel: "сертификат в Пятёрочку", 
-      thumbnailDetail: "Сертификат 3 000 ₽ за покупку от 1 000 ₽", 
+      id: "alfa-debit",
+      type: "debit",
+      brand: "Альфа-Банк",
+      description: "Дебетовая карта",
+      monogram: "А",
+      badge: "🔥 ТОП-1 ПО КЭШБЭКУ",
+      title: "Альфа-Карта",
+      subtitle: "Бесплатная дебетовая карта с суперкэшбэком и бонусом",
+      highlight: "1 000 ₽",
+      highlightLabel: "приветственный бонус",
+      thumbnailDetail: "Бесплатно, кэшбэк до 100%, бонус 1000 ₽",
       metrics: [ 
-        { label: "Подарок в Пятёрочку", value: "3 000 ₽" }, 
-        { label: "Кэшбэк (первые 6 мес.)", value: "10%" }, 
-        { label: "Обслуживание", value: "Бесплатное навсегда" } 
-      ], 
+        { label: "Обслуживание", value: "0 ₽" }, 
+        { label: "Кэшбэк", value: "До 100%" }, 
+        { label: "Бонус", value: "1 000 ₽" } 
+      ],
       fullConditions: [ 
-        "Бесплатный выпуск и обслуживание карты навсегда без каких-либо условий по обороту.", 
-        "Гарантированный электронный сертификат на 3 000 ₽ в «Пятёрочку» высылается на почту после совершения первой покупки любых товаров от 1 000 ₽.", 
-        "Приветственный кэшбэк 10% в супермаркетах и на маркетплейсах в первые 6 месяцев с момента оформления.", 
-        "До 5% кэшбэка в 3 любимых категориях на выбор каждый месяц по истечении 6 месяцев.", 
-        "Бесплатное снятие наличных в любых банкоматах от 3 000 до 30 000 ₽.", 
-        "Акция действует только для граждан РФ от 18 лет, у которых не было активных дебетовых карт Банка ПСБ в течение последних 180 дней." 
-      ], 
-      disclosure: "Реклама. Партнёрская ссылка. Artur RKO — независимая информационная витрина.", 
-      cta: "Оформить карту и забрать подарок", 
-      partnerUrl: "https://t.me/artur_rko" 
+        "Навсегда бесплатное обслуживание без скрытых условий и подписок.", 
+        "Ежемесячный барабан суперкэшбэка + 5% в 4 выбранных категориях.", 
+        "Приветственный бонус на счет после первой покупки от 1 000 ₽.", 
+        "Бесплатное снятие наличных в любых банкоматах по всей России.", 
+        "Бесплатный выезд курьера на дом, в общагу или к КПП." 
+      ],
+      disclosure: "Реклама. Партнёрская ссылка.",
+      cta: "Забрать карту и 1 000 ₽",
+      partnerUrl: ALFA_DEBIT_URL
+    },
+    { 
+      id: "other-debit",
+      type: "debit",
+      brand: "Artur RKO",
+      description: "Персональный подбор",
+      monogram: "🛡️",
+      badge: "⭐ ЭКСКЛЮЗИВНЫЙ ПОДБОР",
+      title: "Нужна другая карта?",
+      subtitle: "Подберем карту с максимальным кэшбэком и закрытыми бонусами от топовых банков.",
+      highlight: "0 ₽", highlightLabel: "за подбор карты",
+      thumbnailDetail: "Подберем карту под ваши задачи",
+      metrics: [ { label: "Подбор", value: "Бесплатно" }, { label: "Бонусы", value: "До 5 000 ₽" }, { label: "Оформление", value: "Онлайн" } ],
+      fullConditions: [ "Поможем выбрать дебетовую карту под ваши траты.", "Оформим с максимальным кэшбэком и гарантированными бонусами.", "Ответим на все вопросы и проконтролируем доставку." ],
+      disclosure: "Информационная витрина Artur RKO.",
+      cta: "Написать менеджеру",
+      partnerUrl: "https://t.me/artur_rko"
     }
   ]
 };
@@ -1087,7 +1146,7 @@ themeToggle.addEventListener("click", () => {
   setTheme(currentTheme === "light" ? "dark" : "light");
 });
 /* ============================================================= */
-
+  
 const AUTO_DELAY = 8000;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const state = {
@@ -1105,6 +1164,14 @@ const dialogEl = document.getElementById("offer-dialog");
 const statusEl = document.getElementById("status-msg");
 let autoTimer = null;
 let dragState = null;
+
+// Устанавливаем правильную ссылку в модалку VPN
+const vpnModal = document.getElementById("vpn-modal");
+const vpnConfirmBtn = document.getElementById("vpn-modal-confirm");
+const vpnCancelBtn = document.getElementById("vpn-modal-cancel");
+if (vpnConfirmBtn) vpnConfirmBtn.href = ALFA_DEBIT_URL;
+if (vpnCancelBtn) vpnCancelBtn.addEventListener("click", () => vpnModal.close());
+if (vpnConfirmBtn) vpnConfirmBtn.addEventListener("click", () => vpnModal.close());
 
 function currentItems() { return OFFERS[state.category] || []; }
 function currentIndex() {
@@ -1263,6 +1330,71 @@ function offerCardHTML(o, dir) {
   const badgeClass = o.featured ? "featured-badge" : "";
   const viaManager = !!o.viaManager;
 
+  // СПЕЦ-ДИЗАЙН: Альфа-Карта
+  if (o.id === "alfa-debit") {
+    return `
+      <article class="offer-card alfa-card-theme ${dir < 0 ? "from-left" : "from-right"}" aria-labelledby="title-${o.id}">
+        <div class="offer-content">
+          <div class="offer-topline">
+            <div class="offer-brand">
+              <span class="brand-tile" style="background: #EF3124; color: #fff;">А</span>
+              <div><strong>${esc(o.brand)}</strong><span>${esc(o.description)}</span></div>
+            </div>
+            <span class="offer-badge" style="background: #EF3124; color: #fff; border: none; padding: 8px 14px; font-size: 13px; border-radius: 8px;">${esc(o.badge)}</span>
+          </div>
+          <h3 id="title-${o.id}" style="color: #111827; margin-bottom: 5px;">${esc(o.title)}</h3>
+          <p class="offer-subtitle" style="color: #4b5563; margin-bottom: 20px;">${esc(o.subtitle)}</p>
+          <ul class="alfa-features">
+            <li><strong>0 ₽</strong> — Навсегда бесплатное обслуживание без скрытых условий.</li>
+            <li><strong>До 100% кэшбэк</strong> — Барабан суперкэшбэка + 5% в 4 категориях.</li>
+            <li><strong>1 000 ₽ в подарок</strong> — Бонус после первой покупки от 1 000 ₽.</li>
+            <li><strong>0 ₽ за наличку</strong> — Снятие в любых банкоматах без комиссии.</li>
+            <li><strong>Доставка за 1 день</strong> — Бесплатный выезд курьера.</li>
+          </ul>
+          <div class="offer-actions">
+            <button class="btn alfa-btn" data-alfa-cta>${esc(o.cta)}</button>
+            <button type="button" class="details-button" data-details="${esc(o.id)}">Подробнее <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        ${artworkHTML(o)}
+      </article>
+    `;
+  }
+
+  // СПЕЦ-ДИЗАЙН: Карточка "Другие карты"
+  if (o.id === "other-debit") {
+    return `
+      <article class="offer-card custom-manager-card ${dir < 0 ? "from-left" : "from-right"}" aria-labelledby="title-${o.id}">
+        <div class="offer-content" style="display: flex; flex-direction: column; justify-content: center;">
+          <div class="offer-topline">
+            <div class="offer-brand">
+              <span class="brand-tile" style="background: #facc15; color: #111827;">${esc(o.monogram)}</span>
+              <div><strong>${esc(o.brand)}</strong><span>${esc(o.description)}</span></div>
+            </div>
+            <span class="offer-badge">${esc(o.badge)}</span>
+          </div>
+          <h3 id="title-${o.id}" style="margin-top: 22px;">${esc(o.title)}</h3>
+          <p class="offer-subtitle" style="margin-bottom: 20px;">${esc(o.subtitle)}</p>
+          <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+             <div style="background: rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 12px; flex: 1;">
+               <span style="font-size: 10px; color: #9ca3af; display: block; text-transform: uppercase; font-weight: 700;">Бонусы от банков</span>
+               <strong style="font-size: 20px; color: #facc15; letter-spacing: -0.5px;">До 5 000 ₽</strong>
+             </div>
+             <div style="background: rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 12px; flex: 1;">
+               <span style="font-size: 10px; color: #9ca3af; display: block; text-transform: uppercase; font-weight: 700;">Подбор под вас</span>
+               <strong style="font-size: 20px; color: #facc15; letter-spacing: -0.5px;">Бесплатно</strong>
+             </div>
+          </div>
+          <div class="offer-actions">
+            <a class="btn" href="${esc(o.partnerUrl)}" target="_blank" rel="noopener">${esc(o.cta)}</a>
+          </div>
+        </div>
+        ${artworkHTML(o)}
+      </article>
+    `;
+  }
+
+  // СТАНДАРТНЫЙ ДИЗАЙН
   const secondaryTg = viaManager ? "" : `
     <a class="tg-secondary-link" href="${TG_URL}" target="_blank" rel="noopener">
       ${TG_ICON} Задать вопрос в ЛС
@@ -1431,6 +1563,13 @@ function bindCarouselEvents() {
       if (offer) openDialog(offer);
     });
   });
+
+  const alfaBtn = bodyEl.querySelector("[data-alfa-cta]");
+  if (alfaBtn) {
+    alfaBtn.addEventListener("click", () => {
+      document.getElementById("vpn-modal").showModal();
+    });
+  }
 
   const switchToRkoBtn = bodyEl.querySelector("[data-switch-to-rko]");
   if (switchToRkoBtn) {
