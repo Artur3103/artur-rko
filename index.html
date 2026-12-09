@@ -312,32 +312,6 @@ h3{font-size:28px;line-height:1.2;margin:10px 0}
 @keyframes dash-arrive{0%{transform:translateY(24px) rotate(2deg);opacity:0}to{transform:rotate(-3deg);opacity:1}}
 @keyframes seal-arrive{0%{opacity:0;transform:rotate(-35deg) scale(.7)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
 
-/* Дебетовая карта */
-.gift-badge {
-  position: absolute; top: 35px; right: 25px; background: #fff; color: var(--gd);
-  padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--g);
-  z-index: 4; display: flex; align-items: center; gap: 5px; transform: rotate(5deg);
-}
-[data-theme="dark"] .gift-badge { background: var(--paper); color: var(--g); }
-.debit-card-mockup {
-  position: absolute; width: 300px; height: 180px; border-radius: 20px;
-  background: linear-gradient(135deg, #374151, #111827); color: #fff;
-  padding: 22px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  transform: rotate(-5deg); animation: card-arrive 1s var(--ease); z-index: 2;
-}
-[data-theme="dark"] .debit-card-mockup { border: 1px solid var(--g); }
-.debit-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.debit-card-title { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
-.debit-card-sub { font-size: 10px; opacity: 0.7; margin-top: 2px; }
-.debit-card-center { margin-top: 15px; }
-.debit-card-value { font-size: 38px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
-[data-theme="dark"] .debit-card-value { background: linear-gradient(135deg, #fef08a, #eab308); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.debit-card-label { font-size: 11px; opacity: 0.8; margin-top: 2px; }
-.debit-card-bottom { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 10px; font-weight: 600; }
-.debit-card-chip { width: 30px; height: 22px; border-radius: 4px; background: linear-gradient(135deg, var(--mint2), var(--g)); margin-bottom: 15px; }
-@keyframes card-arrive{0%{transform:translateY(30px) rotate(-15deg);opacity:0}to{transform:rotate(-5deg);opacity:1}}
-
 /* Стрелки и контролы */
 .carousel-arrow{position:absolute;width:46px;height:46px;display:flex;align-items:center;justify-content:center;top:calc(50% - 23px);border:1px solid var(--line);border-radius:50%;z-index:3;background:var(--paper);box-shadow:0 4px 13px #00000005;transition:background .2s,transform .2s}
 .carousel-arrow:hover{background:var(--mint);border-color:var(--g);transform:scale(1.06)}
@@ -422,10 +396,6 @@ h3{font-size:28px;line-height:1.2;margin:10px 0}
 [data-theme="dark"] .num { background: #111827; border: 1px solid var(--g); }
 .step h3{font-size:16px;margin:0 0 8px;line-height:1.3;font-weight:750}
 .step p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.65;flex-grow:1}
-
-.qr-container { margin: 0 auto 18px; text-align: center; }
-.step-qr-img { width: 100%; max-width: 180px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--line); background: #fff; padding: 4px; transition: transform 0.3s ease; }
-.step-qr-img:hover { transform: scale(1.03); }
 
 .step-tg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;background:var(--gd);color:#fff;border-radius:12px;font-weight:800;font-size:13px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 6px 16px #00000015;margin-top:auto;width:100%}
 [data-theme="dark"] .step-tg-btn { background: var(--g); color: #111827; }
@@ -543,9 +513,6 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
   .seal-text strong{font-size:14px}
   .seal-text span{font-size:7px}
   .offer-content h3{font-size:28px}
-  .debit-card-mockup{width:260px;height:160px;padding:18px;}
-  .debit-card-value{font-size:32px;}
-  .gift-badge{top:20px; right:20px;}
 }
 
 @media(max-width:780px){
@@ -604,13 +571,6 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
 
   .offer-dialog .tg-pill{padding:13px 16px;font-size:12px}
   .offer-dialog .tg-pill svg{width:22px;height:22px}
-  
-  .debit-card-mockup{width:240px;height:150px;padding:16px;transform:rotate(-3deg);}
-  .debit-card-value{font-size:28px;}
-  .debit-card-title{font-size:12px;}
-  .debit-card-label{font-size:10px;}
-  .debit-card-bottom{font-size:9px; margin-top:10px; padding-top:8px;}
-  .gift-badge{top:15px; right:15px; padding:6px 12px; font-size:11px;}
 }
 
 @media(max-width:460px){
@@ -671,29 +631,6 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
 .manager-note svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--g); margin-top: 1px; }
 .manager-note strong { font-weight: 800; }
 
-/* Стили Альфа-Карты */
-.alfa-card-theme { background: #ffffff !important; border: 1.5px solid #EF3124 !important; }
-[data-theme="dark"] .alfa-card-theme { background: #1f2937 !important; }
-.alfa-btn { background: #EF3124 !important; color: #fff !important; font-size: 15px !important; padding: 16px 24px !important; border-radius: 12px !important; border: none; }
-.alfa-btn:hover { background: #d42619 !important; transform: translateY(-2px); }
-.alfa-features { list-style: none; padding: 0; margin: 20px 0; display: flex; flex-direction: column; gap: 14px; }
-.alfa-features li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.5; color: #4b5563; }
-[data-theme="dark"] .alfa-features li { color: #d1d5db; }
-.alfa-features li:before { content: "✓"; position: absolute; left: 0; top: 0; color: #EF3124; font-weight: 900; font-size: 16px; }
-.alfa-features strong { color: #111827; font-weight: 700; }
-[data-theme="dark"] .alfa-features strong { color: #f9fafb; }
-
-/* Карточка "Другие карты" */
-.custom-manager-card { background: linear-gradient(135deg, #1f2937 0%, #111827 100%) !important; color: #fff !important; border: 1px solid #374151 !important; }
-[data-theme="light"] .custom-manager-card { background: linear-gradient(135deg, #087a50 0%, #075c3d 100%) !important; border: none !important; }
-.custom-manager-card h3, .custom-manager-card p { color: #fff !important; }
-.custom-manager-card .offer-brand span { color: #9ca3af !important; }
-.custom-manager-card .btn { background: #facc15 !important; color: #111827 !important; font-weight: 800 !important; border: none !important; }
-.custom-manager-card .btn:hover { background: #eab308 !important; }
-.custom-manager-card .details-button { color: #fff !important; }
-.custom-manager-card .offer-badge { background: rgba(250, 204, 21, 0.2) !important; color: #facc15 !important; border: 1px solid #facc15 !important; }
-.custom-manager-card .offer-badge:before { background: #facc15 !important; }
-
 /* Модалка VPN */
 .vpn-modal-dialog { padding: 0; border: none; border-radius: 24px; width: min(440px, calc(100% - 30px)); color: var(--ink); background: var(--paper); box-shadow: 0 30px 80px #00000040; }
 .vpn-modal-dialog::backdrop { background: #11182790; backdrop-filter: blur(7px); }
@@ -706,6 +643,37 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
 .vpn-modal-btn-main:hover { background: #d42619; }
 .vpn-modal-btn-cancel { background: var(--mint); color: var(--gd); padding: 14px; border-radius: 12px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; transition: background 0.2s; }
 .vpn-modal-btn-cancel:hover { background: var(--mint2); }
+
+/* ===== СТИЛИ ДЛЯ КАРТОЧКИ ВТБ СТИКЕР ===== */
+.vtb-card-wrapper { background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; }
+[data-theme="dark"] .vtb-card-wrapper { background: #1f2937; border-color: #374151; }
+.vtb-hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.vtb-hero-text { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.vtb-hero-image { width: 140px; flex-shrink: 0; position: relative; }
+.vtb-logo { font-size: 24px; font-weight: 900; color: #1D4ED8; letter-spacing: -1px; margin: 0; }
+[data-theme="dark"] .vtb-logo { color: #60a5fa; }
+.vtb-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.vtb-badge { padding: 6px 12px; border-radius: 99px; background: #f0fdf4; color: #10b981; font-size: 12px; font-weight: 700; border: 1px solid #10b981; }
+[data-theme="dark"] .vtb-badge { background: rgba(16, 185, 129, 0.1); }
+.vtb-title { font-size: 26px; font-weight: 800; color: #1F2937; margin: 0; line-height: 1.2; }
+[data-theme="dark"] .vtb-title { color: #f9fafb; }
+.vtb-subtitle { font-size: 15px; color: #6b7280; margin: 0; }
+[data-theme="dark"] .vtb-subtitle { color: #9ca3af; }
+.vtb-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 5px 0; }
+@media(min-width: 600px) { .vtb-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.vtb-grid-item { font-size: 14px; color: #1F2937; line-height: 1.5; background: #f9fafb; padding: 12px 16px; border-radius: 12px; border: 1px solid #f3f4f6; }
+[data-theme="dark"] .vtb-grid-item { background: #111827; border-color: #374151; color: #d1d5db; }
+.vtb-grid-item strong { color: #1D4ED8; font-weight: 800; display: block; margin-bottom: 4px; }
+[data-theme="dark"] .vtb-grid-item strong { color: #60a5fa; }
+.vtb-btn { display: flex; justify-content: center; align-items: center; width: 100%; padding: 18px; background: #1D4ED8; color: #ffffff; font-size: 16px; font-weight: 800; border-radius: 14px; text-decoration: none; transition: background 0.2s, transform 0.2s; margin-top: 10px; }
+.vtb-btn:hover { background: #1e3a8a; transform: translateY(-2px); }
+.vtb-legal { font-size: 10px; color: #9ca3af; text-align: justify; line-height: 1.4; margin-top: 10px; border-top: 1px solid #e5e7eb; padding-top: 15px; }
+[data-theme="dark"] .vtb-legal { border-color: #374151; }
+@media(max-width: 550px) {
+    .vtb-hero { flex-direction: column-reverse; align-items: flex-start; }
+    .vtb-hero-image { width: 100px; align-self: center; margin-bottom: -10px; }
+    .vtb-title { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -914,6 +882,7 @@ footer{padding:30px 0 42px;color:var(--muted);font-size:12px}
     </div>
   </div>
 </dialog>
+
 <script>
 const TG_URL = "https://t.me/Artur_manager_rko";
 const ALFA_DEBIT_URL = "https://alfa.me/E28ILk";
@@ -1072,7 +1041,37 @@ const OFFERS = {
       partnerUrl: "https://t.me/Artur_manager_rko" 
     } 
   ],
-  debit: []
+  debit: [
+    {
+      id: "vtb-sticker",
+      type: "debit",
+      brand: "ВТБ",
+      description: "Платёжный стикер МИР",
+      monogram: "В",
+      badge: "0 ₽ за обслуживание",
+      title: "ВТБ — Платёжный стикер МИР",
+      subtitle: "Удобная бесконтактная оплата смартфоном с кешбэком и бесплатной доставкой на дом.",
+      highlight: "0 ₽",
+      highlightLabel: "обслуживание",
+      thumbnailDetail: "Кешбэк до 25% + доставка 0 ₽",
+      metrics: [ 
+        { label: "Обслуживание", value: "0 ₽/мес*" }, 
+        { label: "Кешбэк", value: "До 25%" }, 
+        { label: "Доставка", value: "Бесплатно" } 
+      ],
+      fullConditions: [ 
+        "Обслуживание: 0 ₽/мес при покупках от 10 000 ₽ (иначе 49 ₽/мес).", 
+        "Кешбэк: До 25% в 3 категориях и до 50% у партнеров.", 
+        "Процент на остаток: До 14.7% годовых на накопительный счет.", 
+        "Переводы: Бесплатно по СБП до 300 000 ₽/мес.", 
+        "Бонус: Скидка до 6% на Wildberries.", 
+        "Снятие: Без комиссии в любых банкоматах." 
+      ],
+      disclosure: "Информация носит ознакомительный характер и не является публичной офертой. Реклама. Банк ВТБ (ПАО). Генеральная лицензия Банка России № 1000. ОГРН 1027739609391, ИНН 7702070139. 191144, г. Санкт-Петербург, Дегтярный пер., д. 11, лит. А.",
+      cta: "Заказать стикер с доставкой",
+      partnerUrl: "#"
+    }
+  ]
 };
 
 /* ================= ЛОГИКА ПЕРЕКЛЮЧАТЕЛЯ ТЕМ ================= */
@@ -1279,6 +1278,58 @@ function offerCardHTML(o, dir) {
   const badgeClass = o.featured ? "featured-badge" : "";
   const viaManager = !!o.viaManager;
 
+  // СПЕЦ-ДИЗАЙН: ВТБ Стикер
+  if (o.id === "vtb-sticker") {
+    return `
+      <article class="vtb-card-wrapper ${dir < 0 ? "from-left" : "from-right"}" aria-labelledby="title-${o.id}">
+        <div class="vtb-hero">
+            <div class="vtb-hero-text">
+                <h4 class="vtb-logo">ВТБ</h4>
+                <div class="vtb-badges">
+                    <span class="vtb-badge">Бесплатная доставка</span>
+                    <span class="vtb-badge">Кешбэк до 25%</span>
+                    <span class="vtb-badge">0 ₽ за обслуживание</span>
+                </div>
+                <h3 id="title-${o.id}" class="vtb-title">${esc(o.title)}</h3>
+                <p class="vtb-subtitle">${esc(o.subtitle)}</p>
+            </div>
+            <div class="vtb-hero-image">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="url(#glow)" opacity="0.6"/>
+                    <rect x="55" y="20" width="90" height="160" rx="16" fill="#1f2937" stroke="#374151" stroke-width="4"/>
+                    <rect x="65" y="30" width="34" height="34" rx="8" fill="#111827"/>
+                    <circle cx="75" cy="40" r="5" fill="#374151"/><circle cx="89" cy="40" r="5" fill="#4b5563"/><circle cx="75" cy="54" r="5" fill="#4b5563"/><circle cx="89" cy="54" r="2" fill="#facc15"/>
+                    <rect x="65" y="85" width="70" height="45" rx="8" fill="url(#stickerGrad)" stroke="#60a5fa" stroke-width="1"/>
+                    <rect x="75" y="95" width="18" height="14" rx="3" fill="#fcd34d"/>
+                    <path d="M79 99v6M83 99v6M87 99v6M75 102h18M75 105h18" stroke="#b45309" stroke-width="1.5"/>
+                    <path d="M105 98 h 20 M105 104 h 15 M105 110 h 10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M140 95 Q 155 107.5 140 120" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M150 85 Q 175 107.5 150 130" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+                    <defs>
+                        <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 100) rotate(90) scale(80)">
+                            <stop stop-color="#1D4ED8" stop-opacity="0.2"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="stickerGrad" x1="65" y1="85" x2="135" y2="130" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1e3a8a"/><stop offset="1" stop-color="#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+        <div class="vtb-grid">
+          <div class="vtb-grid-item"><strong>Обслуживание</strong> 0 ₽/мес при покупках от 10 000 ₽ (иначе 49 ₽/мес).</div>
+          <div class="vtb-grid-item"><strong>Кешбэк</strong> До 25% в 3 категориях и до 50% у партнеров.</div>
+          <div class="vtb-grid-item"><strong>Процент на остаток</strong> До 14.7% годовых на накопительный счет.</div>
+          <div class="vtb-grid-item"><strong>Переводы</strong> Бесплатно по СБП до 300 000 ₽/мес.</div>
+          <div class="vtb-grid-item"><strong>Бонус</strong> Скидка до 6% на Wildberries.</div>
+          <div class="vtb-grid-item"><strong>Снятие</strong> Без комиссии в любых банкоматах.</div>
+        </div>
+        <a href="${esc(o.partnerUrl)}" target="_blank" rel="noopener noreferrer" class="vtb-btn">${esc(o.cta)}</a>
+        <div class="vtb-legal">${esc(o.disclosure)}</div>
+      </article>
+    `;
+  }
+
   // СПЕЦ-ДИЗАЙН: Альфа-Карта
   if (o.id === "alfa-debit") {
     return `
@@ -1298,7 +1349,7 @@ function offerCardHTML(o, dir) {
             <li><strong>До 100% кэшбэк</strong> — Барабан суперкэшбэка + 5% в 4 категориях.</li>
             <li><strong>1 000 ₽ в подарок</strong> — Бонус после первой покупки от 1 000 ₽.</li>
             <li><strong>0 ₽ за наличку</strong> — Снятие в любых банкоматах без комиссии.</li>
-            <li><strong>Доставка за 1 день</strong> — Бесплатный выезд курьера.</li>
+                    <li><strong>Доставка за 1 день</strong> — Бесплатный выезд курьера.</li>
           </ul>
           <div class="offer-actions">
             <button class="btn alfa-btn" data-alfa-cta>${esc(o.cta)}</button>
