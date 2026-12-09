@@ -890,14 +890,46 @@ const ALFA_DEBIT_URL = "https://alfa.me/E28ILk";
 const TG_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
 
 const CATEGORIES = [
-  { id: "reg",    label: "Регистрация бизнеса", icon: "📝" },
-  { id: "rko",    label: "РКО",               icon: "🏦" },
-  { id: "debit",  label: "Дебетовые карты",   icon: "💳" }
+  { id: "sticker", label: "Стикеры",           icon: "📱" },
+  { id: "reg",     label: "Регистрация бизнеса", icon: "📝" },
+  { id: "rko",     label: "РКО",               icon: "🏦" },
+  { id: "debit",   label: "Дебетовые карты",   icon: "💳" }
 ];
 
 const WARN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>`;
 
 const OFFERS = {
+  sticker: [
+    {
+      id: "vtb-sticker",
+      type: "debit",
+      brand: "ВТБ",
+      description: "Платёжный стикер МИР",
+      monogram: "В",
+      badge: "0 ₽ за обслуживание",
+      title: "ВТБ — Платёжный стикер МИР",
+      subtitle: "Удобная бесконтактная оплата смартфоном с кешбэком и бесплатной доставкой на дом.",
+      highlight: "0 ₽",
+      highlightLabel: "обслуживание",
+      thumbnailDetail: "Кешбэк до 25% + доставка 0 ₽",
+      metrics: [ 
+        { label: "Обслуживание", value: "0 ₽/мес*" }, 
+        { label: "Кешбэк", value: "До 25%" }, 
+        { label: "Доставка", value: "Бесплатно" } 
+      ],
+      fullConditions: [ 
+        "Обслуживание: 0 ₽/мес при покупках от 10 000 ₽ (иначе 49 ₽/мес).", 
+        "Кешбэк: До 25% в 3 категориях и до 50% у партнеров.", 
+        "Процент на остаток: До 14.7% годовых на накопительный счет.", 
+        "Переводы: Бесплатно по СБП до 300 000 ₽/мес.", 
+        "Бонус: Скидка до 6% на Wildberries.", 
+        "Снятие: Без комиссии в любых банкоматах." 
+      ],
+      disclosure: "Информация носит ознакомительный характер и не является публичной офертой. Реклама. Банк ВТБ (ПАО). Генеральная лицензия Банка России № 1000. ОГРН 1027739609391, ИНН 7702070139. 191144, г. Санкт-Петербург, Дегтярный пер., д. 11, лит. А.",
+      cta: "Заказать стикер с доставкой",
+      partnerUrl: "#"
+    }
+  ],
   reg: [ 
     { 
       id: "alfa-reg", 
@@ -1041,37 +1073,7 @@ const OFFERS = {
       partnerUrl: "https://t.me/Artur_manager_rko" 
     } 
   ],
-  debit: [
-    {
-      id: "vtb-sticker",
-      type: "debit",
-      brand: "ВТБ",
-      description: "Платёжный стикер МИР",
-      monogram: "В",
-      badge: "0 ₽ за обслуживание",
-      title: "ВТБ — Платёжный стикер МИР",
-      subtitle: "Удобная бесконтактная оплата смартфоном с кешбэком и бесплатной доставкой на дом.",
-      highlight: "0 ₽",
-      highlightLabel: "обслуживание",
-      thumbnailDetail: "Кешбэк до 25% + доставка 0 ₽",
-      metrics: [ 
-        { label: "Обслуживание", value: "0 ₽/мес*" }, 
-        { label: "Кешбэк", value: "До 25%" }, 
-        { label: "Доставка", value: "Бесплатно" } 
-      ],
-      fullConditions: [ 
-        "Обслуживание: 0 ₽/мес при покупках от 10 000 ₽ (иначе 49 ₽/мес).", 
-        "Кешбэк: До 25% в 3 категориях и до 50% у партнеров.", 
-        "Процент на остаток: До 14.7% годовых на накопительный счет.", 
-        "Переводы: Бесплатно по СБП до 300 000 ₽/мес.", 
-        "Бонус: Скидка до 6% на Wildberries.", 
-        "Снятие: Без комиссии в любых банкоматах." 
-      ],
-      disclosure: "Информация носит ознакомительный характер и не является публичной офертой. Реклама. Банк ВТБ (ПАО). Генеральная лицензия Банка России № 1000. ОГРН 1027739609391, ИНН 7702070139. 191144, г. Санкт-Петербург, Дегтярный пер., д. 11, лит. А.",
-      cta: "Заказать стикер с доставкой",
-      partnerUrl: "#"
-    }
-  ]
+  debit: []
 };
 
 /* ================= ЛОГИКА ПЕРЕКЛЮЧАТЕЛЯ ТЕМ ================= */
@@ -1098,8 +1100,8 @@ themeToggle.addEventListener("click", () => {
 const AUTO_DELAY = 8000;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const state = {
-  category: "reg",
-  positions: { reg: 0, rko: 0, debit: 0 },
+  category: "sticker", // По умолчанию открываем Стикеры
+  positions: { sticker: 0, reg: 0, rko: 0, debit: 0 },
   direction: 1,
   paused: false,
   interacting: false,
@@ -1112,6 +1114,12 @@ const dialogEl = document.getElementById("offer-dialog");
 const statusEl = document.getElementById("status-msg");
 let autoTimer = null;
 let dragState = null;
+
+// Проверяем хэш в ссылке при загрузке (например, site.com/#sticker)
+const urlHash = window.location.hash.replace('#', '');
+if (['sticker', 'reg', 'rko', 'debit'].includes(urlHash)) {
+  state.category = urlHash;
+}
 
 // Устанавливаем правильную ссылку в модалку VPN
 const vpnModal = document.getElementById("vpn-modal");
@@ -1163,6 +1171,7 @@ function renderTabs() {
     btn.addEventListener("click", () => {
       state.category = btn.dataset.cat;
       state.paused = false;
+      window.history.replaceState(null, null, `#${state.category}`); // Обновляем ссылку
       render();
     });
     btn.addEventListener("keydown", (e) => {
@@ -1176,6 +1185,7 @@ function renderTabs() {
       e.preventDefault();
       state.category = CATEGORIES[next].id;
       state.paused = false;
+      window.history.replaceState(null, null, `#${state.category}`); // Обновляем ссылку
       render();
       document.getElementById(`tab-${CATEGORIES[next].id}`)?.focus();
     });
@@ -1349,7 +1359,7 @@ function offerCardHTML(o, dir) {
             <li><strong>До 100% кэшбэк</strong> — Барабан суперкэшбэка + 5% в 4 категориях.</li>
             <li><strong>1 000 ₽ в подарок</strong> — Бонус после первой покупки от 1 000 ₽.</li>
             <li><strong>0 ₽ за наличку</strong> — Снятие в любых банкоматах без комиссии.</li>
-                    <li><strong>Доставка за 1 день</strong> — Бесплатный выезд курьера.</li>
+            <li><strong>Доставка за 1 день</strong> — Бесплатный выезд курьера.</li>
           </ul>
           <div class="offer-actions">
             <button class="btn alfa-btn" data-alfa-cta>${esc(o.cta)}</button>
@@ -1485,218 +1495,225 @@ function carouselHTML(o) {
       <div id="offer-panel" role="tabpanel" aria-labelledby="tab-${state.category}" class="offer-panel ${panelClass}" aria-roledescription="карусель">
         ${offerCardHTML(o, state.direction)}
       </div>
-      ${multi ? `<button type="button" class="carousel-arrow arrow-next" aria-label="Следующее предложение" data-move="1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5 7 7-7 7M3 12h14"/></svg>
-      </button>` : ""}
-    </div>
-    <div class="album-controls">
-      <span class="album-position">
-        <strong>${String(idx + 1).padStart(2, "0")}</strong>
-        <span>/ ${String(items.length).padStart(2, "0")}</span>
-      </span>
-      ${multi ? `
-        <div class="slide-dots" aria-hidden="true">
-          ${items.map((_, i) => `<span class="${i === idx ? "is-active" : ""}"></span>`).join("")}
+                ${multi ? `<button type="button" class="carousel-arrow arrow-next" aria-label="Следующее предложение" data-move="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5 7 7-7 7M3 12h14"/></svg>
+          </button>` : ""}
         </div>
-        <button type="button" class="autoplay-button" data-toggle-pause
-          aria-label="${state.paused || REDUCED ? "Включить автопрокрутку" : "Приостановить автопрокрутку"}"
-          ${REDUCED ? "disabled" : ""}
-          aria-pressed="${!state.paused && !REDUCED}">
-          ${REDUCED
-            ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Без анимации</span>`
-            : state.paused
-              ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Автопрокрутка</span>`
-              : `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Автопрокрутка 8 с</span>`}
-        </button>
-      ` : `<span class="album-hint">Одно предложение в категории</span>`}
-    </div>
-    <div class="filmstrip" aria-label="Выбрать предложение" id="filmstrip">
-      ${items.map((item, i) => `
-        <button type="button" class="offer-thumbnail ${i === idx ? "is-active" : ""}"
-          aria-label="${esc(item.brand)}: ${esc(item.thumbnailDetail)}"
-          aria-pressed="${i === idx}"
-          data-select="${i}">
-          <span class="thumbnail-brand">
-            <span class="thumbnail-logo">${esc(item.monogram)}</span>
-            <strong>${esc(item.brand)}</strong>
-            ${i === idx ? `<span class="thumbnail-tick" aria-hidden="true">✓</span>` : ""}
+        <div class="album-controls">
+          <span class="album-position">
+            <strong>${String(idx + 1).padStart(2, "0")}</strong>
+            <span>/ ${String(items.length).padStart(2, "0")}</span>
           </span>
-          <span class="thumbnail-detail">${esc(item.thumbnailDetail)}</span>
-          <span class="thumbnail-progress"></span>
-        </button>
-      `).join("")}
-    </div>
-  `;
-}
+          ${multi ? `
+            <div class="slide-dots" aria-hidden="true">
+              ${items.map((_, i) => `<span class="${i === idx ? "is-active" : ""}"></span>`).join("")}
+            </div>
+            <button type="button" class="autoplay-button" data-toggle-pause
+              aria-label="${state.paused || REDUCED ? "Включить автопрокрутку" : "Приостановить автопрокрутку"}"
+              ${REDUCED ? "disabled" : ""}
+              aria-pressed="${!state.paused && !REDUCED}">
+              ${REDUCED
+                ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Без анимации</span>`
+                : state.paused
+                  ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Автопрокрутка</span>`
+                  : `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Автопрокрутка 8 с</span>`}
+            </button>
+          ` : `<span class="album-hint">Одно предложение в категории</span>`}
+        </div>
+        <div class="filmstrip" aria-label="Выбрать предложение" id="filmstrip">
+          ${items.map((item, i) => `
+            <button type="button" class="offer-thumbnail ${i === idx ? "is-active" : ""}"
+              aria-label="${esc(item.brand)}: ${esc(item.thumbnailDetail)}"
+              aria-pressed="${i === idx}"
+              data-select="${i}">
+              <span class="thumbnail-brand">
+                <span class="thumbnail-logo">${esc(item.monogram)}</span>
+                <strong>${esc(item.brand)}</strong>
+                ${i === idx ? `<span class="thumbnail-tick" aria-hidden="true">✓</span>` : ""}
+              </span>
+              <span class="thumbnail-detail">${esc(item.thumbnailDetail)}</span>
+              <span class="thumbnail-progress"></span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
 
-function render() {
-  renderTabs();
-  const items = currentItems();
-  const cat = CATEGORIES.find(c => c.id === state.category);
+    function render() {
+      renderTabs();
+      const items = currentItems();
+      const cat = CATEGORIES.find(c => c.id === state.category);
 
-  if (!items.length) {
-    stopAutoplay();
-    bodyEl.innerHTML = comingSoonHTML(cat);
-    return;
-  }
-
-  bodyEl.innerHTML = carouselHTML(items[currentIndex()]);
-  bindCarouselEvents();
-
-  if (isPlaying()) startAutoplay();
-  else stopAutoplay();
-}
-
-function bindCarouselEvents() {
-  bodyEl.querySelectorAll("[data-move]").forEach(btn => {
-    btn.addEventListener("click", () => move(parseInt(btn.dataset.move, 10)));
-  });
-  bodyEl.querySelectorAll("[data-select]").forEach(btn => {
-    btn.addEventListener("click", () => select(parseInt(btn.dataset.select, 10)));
-  });
-  const pauseBtn = bodyEl.querySelector("[data-toggle-pause]");
-  if (pauseBtn) pauseBtn.addEventListener("click", () => { state.paused = !state.paused; render(); });
-  bodyEl.querySelectorAll("[data-details]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.details;
-      const offer = currentItems().find(o => o.id === id);
-      if (offer) openDialog(offer);
-    });
-  });
-
-  const alfaBtn = bodyEl.querySelector("[data-alfa-cta]");
-  if (alfaBtn) {
-    alfaBtn.addEventListener("click", () => {
-      document.getElementById("vpn-modal").showModal();
-    });
-  }
-
-  const switchToRkoBtn = bodyEl.querySelector("[data-switch-to-rko]");
-  if (switchToRkoBtn) {
-    switchToRkoBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      state.category = "rko";
-      state.paused = false;
-      render();
-      document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
-    });
-  }
-
-  const shell = bodyEl.querySelector(".carousel-shell");
-  if (shell) {
-    shell.addEventListener("mouseenter", () => { state.interacting = true; stopAutoplay(); });
-    shell.addEventListener("mouseleave", () => { state.interacting = false; startAutoplay(); });
-    shell.addEventListener("focusin",    () => { state.interacting = true; stopAutoplay(); });
-    shell.addEventListener("focusout", (e) => {
-      if (!shell.contains(e.relatedTarget)) { state.interacting = false; startAutoplay(); }
-    });
-  }
-
-  const panel = bodyEl.querySelector("#offer-panel");
-  if (panel) {
-    panel.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 || e.target.closest("a, button")) return;
-      dragState = { x: e.clientX, y: e.clientY };
-      state.paused = true;
-    });
-    panel.addEventListener("pointercancel", () => { dragState = null; });
-    panel.addEventListener("pointerup", (e) => {
-      if (window.getSelection && window.getSelection().toString().trim().length > 0) {
-        dragState = null;
+      if (!items.length) {
+        stopAutoplay();
+        bodyEl.innerHTML = comingSoonHTML(cat);
         return;
       }
-      if (!dragState) return;
-      const dx = e.clientX - dragState.x;
-      const dy = e.clientY - dragState.y;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-      dragState = null;
-    });
-  }
 
-  const strip = bodyEl.querySelector("#filmstrip");
-  const active = strip?.querySelector(".is-active");
-  if (strip && active) {
-    strip.scrollTo({
-      left: active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.clientWidth) / 2,
-      behavior: REDUCED ? "instant" : "smooth"
-    });
-  }
-}
+      bodyEl.innerHTML = carouselHTML(items[currentIndex()]);
+      bindCarouselEvents();
 
-function move(delta, manual = true) {
-  const items = currentItems();
-  if (items.length < 2) return;
-  state.direction = delta;
-  if (manual) state.paused = true;
-  state.positions[state.category] = (state.positions[state.category] + delta + items.length) % items.length;
-  const next = state.positions[state.category];
-  announce(`${items[next].brand}. ${next + 1} из ${items.length}`);
-  render();
-}
+      if (isPlaying()) startAutoplay();
+      else stopAutoplay();
+    }
 
-function select(i) {
-  const items = currentItems();
-  if (i < 0 || i >= items.length) return;
-  state.direction = i >= currentIndex() ? 1 : -1;
-  state.paused = true;
-  state.positions[state.category] = i;
-  announce(`${items[i].brand}. ${i + 1} из ${items.length}`);
-  render();
-}
+    function bindCarouselEvents() {
+      bodyEl.querySelectorAll("[data-move]").forEach(btn => {
+        btn.addEventListener("click", () => move(parseInt(btn.dataset.move, 10)));
+      });
+      bodyEl.querySelectorAll("[data-select]").forEach(btn => {
+        btn.addEventListener("click", () => select(parseInt(btn.dataset.select, 10)));
+      });
+      const pauseBtn = bodyEl.querySelector("[data-toggle-pause]");
+      if (pauseBtn) pauseBtn.addEventListener("click", () => { state.paused = !state.paused; render(); });
+      bodyEl.querySelectorAll("[data-details]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.details;
+          const offer = currentItems().find(o => o.id === id);
+          if (offer) openDialog(offer);
+        });
+      });
 
-function announce(text) { if (statusEl) statusEl.textContent = text; }
+      const alfaBtn = bodyEl.querySelector("[data-alfa-cta]");
+      if (alfaBtn) {
+        alfaBtn.addEventListener("click", () => {
+          document.getElementById("vpn-modal").showModal();
+        });
+      }
 
-function openDialog(o) {
-  state.paused = true;
-  const viaManager = !!o.viaManager;
-  dialogEl.innerHTML = `
-    <div class="dialog-content">
-      <button type="button" class="dialog-close" aria-label="Закрыть подробные условия" data-close>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <span class="brand-tile dialog-brand" aria-hidden="true">${esc(o.monogram)}</span>
-      <span class="eyebrow">${esc(o.brand)}</span>
-      <h2 id="dialog-title">${esc(o.title)}</h2>
-      <p class="dialog-intro">${esc(o.subtitle)}</p>
-      <dl class="dialog-metrics">
-        ${o.metrics.map(m => `
-          <div>
-            <dt>${esc(m.label)}</dt>
-            <dd>${esc(m.value)}</dd>
+      const switchToRkoBtn = bodyEl.querySelector("[data-switch-to-rko]");
+      if (switchToRkoBtn) {
+        switchToRkoBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          state.category = "rko";
+          state.paused = false;
+          render();
+          document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      const shell = bodyEl.querySelector(".carousel-shell");
+      if (shell) {
+        shell.addEventListener("mouseenter", () => { state.interacting = true; stopAutoplay(); });
+        shell.addEventListener("mouseleave", () => { state.interacting = false; startAutoplay(); });
+        shell.addEventListener("focusin",    () => { state.interacting = true; stopAutoplay(); });
+        shell.addEventListener("focusout", (e) => {
+          if (!shell.contains(e.relatedTarget)) { state.interacting = false; startAutoplay(); }
+        });
+      }
+
+      const panel = bodyEl.querySelector("#offer-panel");
+      if (panel) {
+        panel.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target.closest("a, button")) return;
+          dragState = { x: e.clientX, y: e.clientY };
+          state.paused = true;
+        });
+        panel.addEventListener("pointercancel", () => { dragState = null; });
+        panel.addEventListener("pointerup", (e) => {
+          if (window.getSelection && window.getSelection().toString().trim().length > 0) {
+            dragState = null;
+            return;
+          }
+          if (!dragState) return;
+          const dx = e.clientX - dragState.x;
+          const dy = e.clientY - dragState.y;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+          dragState = null;
+        });
+      }
+
+      const strip = bodyEl.querySelector("#filmstrip");
+      const active = strip?.querySelector(".is-active");
+      if (strip && active) {
+        strip.scrollTo({
+          left: active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.clientWidth) / 2,
+          behavior: REDUCED ? "instant" : "smooth"
+        });
+      }
+    }
+
+    function move(delta, manual = true) {
+      const items = currentItems();
+      if (items.length < 2) return;
+      state.direction = delta;
+      if (manual) state.paused = true;
+      state.positions[state.category] = (state.positions[state.category] + delta + items.length) % items.length;
+      const next = state.positions[state.category];
+      announce(`${items[next].brand}. ${next + 1} из ${items.length}`);
+      render();
+    }
+
+    function select(i) {
+      const items = currentItems();
+      if (i < 0 || i >= items.length) return;
+      state.direction = i >= currentIndex() ? 1 : -1;
+      state.paused = true;
+      state.positions[state.category] = i;
+      announce(`${items[i].brand}. ${i + 1} из ${items.length}`);
+      render();
+    }
+
+    function announce(text) { if (statusEl) statusEl.textContent = text; }
+
+    function openDialog(o) {
+      state.paused = true;
+      const viaManager = !!o.viaManager;
+      dialogEl.innerHTML = `
+        <div class="dialog-content">
+          <button type="button" class="dialog-close" aria-label="Закрыть подробные условия" data-close>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <span class="brand-tile dialog-brand" aria-hidden="true">${esc(o.monogram)}</span>
+          <span class="eyebrow">${esc(o.brand)}</span>
+          <h2 id="dialog-title">${esc(o.title)}</h2>
+          <p class="dialog-intro">${esc(o.subtitle)}</p>
+          <dl class="dialog-metrics">
+            ${o.metrics.map(m => `
+              <div>
+                <dt>${esc(m.label)}</dt>
+                <dd>${esc(m.value)}</dd>
+              </div>
+            `).join("")}
+          </dl>
+          <ul class="conditions-list">
+            ${o.fullConditions.map(c => `<li>${esc(c)}</li>`).join("")}
+          </ul>
+          <div class="demo-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>${esc(o.disclosure)}</span>
           </div>
-        `).join("")}
-      </dl>
-      <ul class="conditions-list">
-        ${o.fullConditions.map(c => `<li>${esc(c)}</li>`).join("")}
-      </ul>
-      <div class="demo-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-        <span>${esc(o.disclosure)}</span>
-      </div>
-      <a class="btn" href="${esc(o.partnerUrl)}" target="_blank" rel="${viaManager ? "noopener" : "sponsored nofollow noopener"}">${viaManager ? TG_ICON : ""} ${esc(o.cta)} ${viaManager ? "" : `<span aria-hidden="true">↗</span>`}</a>
-      ${viaManager ? "" : vpnWarningHTML()}
-      ${viaManager ? tgPillHTML() : ""}
-    </div>
-  `;
-  dialogEl.showModal();
-}
+          <a class="btn" href="${esc(o.partnerUrl)}" target="_blank" rel="${viaManager ? "noopener" : "sponsored nofollow noopener"}">${viaManager ? TG_ICON : ""} ${esc(o.cta)} ${viaManager ? "" : `<span aria-hidden="true">↗</span>`}</a>
+          ${viaManager ? "" : vpnWarningHTML()}
+          ${viaManager ? tgPillHTML() : ""}
+        </div>
+      `;
+      dialogEl.showModal();
+    }
 
-dialogEl.addEventListener("click", (e) => {
-  if (e.target === dialogEl) dialogEl.close();
-  if (e.target.closest("[data-close]")) dialogEl.close();
-});
+    dialogEl.addEventListener("click", (e) => {
+      if (e.target === dialogEl) dialogEl.close();
+      if (e.target.closest("[data-close]")) dialogEl.close();
+    });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && dialogEl.open) dialogEl.close();
-});
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dialogEl.open) dialogEl.close();
+    });
 
-document.addEventListener("visibilitychange", () => {
-  state.hidden = document.hidden;
-  if (state.hidden) stopAutoplay();
-  else startAutoplay();
-});
+    document.addEventListener("visibilitychange", () => {
+      state.hidden = document.hidden;
+      if (state.hidden) stopAutoplay();
+      else startAutoplay();
+    });
 
-render();
-</script>
+    // Если в ссылке есть #sticker, прокручиваем до блока предложений
+    if (window.location.hash === '#sticker') {
+      setTimeout(() => {
+        document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    render();
+  </script>
 </body>
 </html>
